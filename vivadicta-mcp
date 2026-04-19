@@ -1,0 +1,16 @@
+#!/bin/bash
+# Shim that launches VivaDicta for Mac in MCP-server mode.
+# Installed by the Homebrew formula `n0an/tap/vivadicta-mcp`.
+#
+# Requires VivaDicta.app to be installed at /Applications/VivaDicta.app
+# (install via DMG from https://vivadicta.com).
+
+APP="/Applications/VivaDicta.app/Contents/MacOS/VivaDicta"
+
+if [ ! -x "$APP" ]; then
+  echo "error: VivaDicta.app not found at /Applications/VivaDicta.app" >&2
+  echo "hint: download and install the DMG from https://vivadicta.com" >&2
+  exit 127
+fi
+
+exec "$APP" --mcp-server "$@"
